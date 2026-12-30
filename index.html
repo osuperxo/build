@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d141c"><title>GIS 配置楼 · 钢梯节点与围护结构</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23131f2b'/%3E%3Cpath d='M12 46 32 14l20 32H12Z' fill='%23f0ac37'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0d141c;color:#e7eef5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+header{padding:14px 20px;border-bottom:1px solid #2c3d4e;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;background:#101c28}
+h1{font-size:18px;margin:0}.sub{font-size:12px;color:#9fb0c0}.badge{margin-left:auto;font-size:11px;color:#ffd8c8;background:#4b241d;border:1px solid #de5840;border-radius:999px;padding:5px 10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:14px 20px}
+.panel{position:relative;border:1px solid #2c3d4e;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 60% 20%,#263a4d,#101a24 70%)}
+model-viewer{width:100%;height:min(72vh,780px);min-height:420px;display:block;--poster-color:transparent}
+.toggle{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:5px;padding:5px;border-radius:999px;background:rgba(14,23,32,.9);border:1px solid #2c3d4e;backdrop-filter:blur(8px);z-index:3}
+.toggle button{border:0;background:transparent;color:#9fb0c0;padding:9px 16px;border-radius:999px;font-size:13px;cursor:pointer;white-space:nowrap}.toggle button.active{background:#f0ac37;color:#1a1203;font-weight:700}
+.presets{display:flex;flex-wrap:wrap;gap:7px;padding:10px 2px 0}.presets button{border:1px solid #2c3d4e;background:#131f2b;color:#e7eef5;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer}.presets button.active{border-color:#f0ac37;color:#f0ac37}
+aside{background:#131f2b;border:1px solid #2c3d4e;border-radius:14px;padding:14px 16px}aside h2{font-size:13px;margin:0 0 8px}aside p{font-size:12px;line-height:1.7;color:#9fb0c0;margin:6px 0}aside a{color:#f0ac37;text-decoration:none;display:block;font-size:12.5px;margin:7px 0}
+.gallery{padding:8px 20px 28px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.card{background:#131f2b;border:1px solid #2c3d4e;border-radius:11px;overflow:hidden;cursor:zoom-in}.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.card b{display:block;font-size:12px;padding:8px 9px 9px;color:#e7eef5;font-weight:600}
+.lightbox{position:fixed;inset:0;background:rgba(4,8,12,.95);display:none;align-items:center;justify-content:center;padding:16px;z-index:99}.lightbox.open{display:flex}.lightbox img{max-width:96vw;max-height:92vh;object-fit:contain;border:1px solid #2c3d4e;border-radius:8px}.close{position:fixed;right:16px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid #2c3d4e;background:#131f2b;color:#fff;font-size:22px;cursor:pointer}
+footer{padding:14px 20px 22px;font-size:11px;color:#788a9b;border-top:1px solid #2c3d4e}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:10px 12px}.grid{grid-template-columns:repeat(2,1fr)}model-viewer{height:56vh;min-height:340px}.gallery{padding:8px 12px 22px}header{padding:12px 13px}h1{font-size:16px}.badge{margin-left:0}}
+</style><script type="module" src="vendor/model-viewer.min.js"></script></head>
+<body>
+<header><h1>GIS 配置楼 · 钢梯节点与围护结构</h1><span class="sub">钢梯节点 / 围护结构 · 手机 / 电脑高清查看</span><span class="badge">模型查看 · 非施工图</span></header>
+<div class="layout">
+ <section><div class="panel"><model-viewer id="v" src="models/GIS_nodes_stairs.glb" alt="钢梯节点" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1" environment-image="neutral" camera-orbit="285deg 66deg 27m" camera-target="11.0m 7.3m -3.4m" min-camera-orbit="auto 0deg 0.5m" max-camera-orbit="auto 90deg 400m" field-of-view="28deg" interaction-prompt="none" ar-modes="webxr scene-viewer quick-look"></model-viewer>
+ <div class="toggle"><button id="bs" class="active" data-s="stairs">钢梯节点</button><button id="bt" data-s="structure">围护结构</button></div></div>
+ <div class="presets"><button data-v="west" class="active">西梯</button><button data-v="t34">4–5轴</button><button data-v="overall">整体</button><button data-v="envelope">加建围护</button><button data-v="canopy">二层飘台</button></div></section>
+ <aside><h2>查看</h2><p>拖动旋转、双指/滚轮缩放。<br>钢梯节点约 8.0 MB；围护结构约 16.6 MB。</p><h2>节点图</h2><p>含 4.450 飘台、4.450→±0.000 钢梯与 2.150 小飘台；A 节点含 2-Ø6 孔 + 2-M8 钻尾钉。</p><h2>文件</h2><a href="models/GIS_nodes_stairs.glb" download>钢梯节点 GLB</a><a href="models/GIS_nodes_structure.glb" download>围护结构 GLB</a><a href="nodes/a-lcode-detail.pdf" target="_blank" rel="noopener">A 节点限位钉详图 PDF</a></aside>
+</div>
+<div class="gallery"><div class="grid">
+<a class="card" data-i="nodes/node01-column-base.jpg"><img src="nodes/node01-column-base.jpg" loading="lazy" alt="节点01"><b>01 西梯柱脚预埋件</b></a>
+<a class="card" data-i="nodes/node02-step-bracket.jpg"><img src="nodes/node02-step-bracket.jpg" loading="lazy" alt="节点02"><b>02 踏步托角与连接螺栓</b></a>
+<a class="card" data-i="nodes/node03-walkway-support.jpg"><img src="nodes/node03-walkway-support.jpg" loading="lazy" alt="节点03"><b>03 西走道悬挑支座</b></a>
+<a class="card" data-i="nodes/node04-landing-guard.jpg"><img src="nodes/node04-landing-guard.jpg" loading="lazy" alt="节点04"><b>04 转台护栏与三角撑</b></a>
+<a class="card" data-i="nodes/node05-ladder-wall.jpg"><img src="nodes/node05-ladder-wall.jpg" loading="lazy" alt="节点05"><b>05 屋面直梯墙撑</b></a>
+<a class="card" data-i="nodes/node06-t34-endplate.jpg"><img src="nodes/node06-t34-endplate.jpg" loading="lazy" alt="节点06"><b>06 4–5轴梯梁端板与墙座</b></a>
+<a class="card" data-i="nodes/node07-lower-support.jpg"><img src="nodes/node07-lower-support.jpg" loading="lazy" alt="节点07"><b>07 4–5轴下平台支座</b></a>
+<a class="card" data-i="nodes/node08-lcode-limit.jpg"><img src="nodes/node08-lcode-limit.jpg" loading="lazy" alt="节点08"><b>08 L码A新增孔与限位钉</b></a>
+<a class="card" data-i="nodes/overview-canopy-stair.jpg"><img src="nodes/overview-canopy-stair.jpg" loading="lazy" alt="二层飘台与钢梯"><b>二层 4.450 飘台 + 4.450→±0.000 钢梯</b></a>
+<a class="card" data-i="nodes/a-lcode-detail.jpg"><img src="nodes/a-lcode-detail.jpg" loading="lazy" alt="A节点详图"><b>A 节点 L 码 A 限位钉 2D 详图</b></a>
+</div></div>
+<footer>模型用于查看与构造讨论，非施工图/加工单；施工、加工、切墙与锚固须以签审结构图及现场实测为准。</footer>
+<div class="lightbox" id="lb"><button class="close" id="x">×</button><img id="li" src="" alt=""></div>
+<script>
+const v=document.getElementById('v'),bs=document.getElementById('bs'),bt=document.getElementById('bt');
+const models={stairs:'models/GIS_nodes_stairs.glb',structure:'models/GIS_nodes_structure.glb'};
+const views={west:['11.0m 7.3m -3.4m','285deg 66deg 27m'],t34:['49.3m 11.0m 3.2m','115deg 63deg 17m'],overall:['29.8m 11.0m 0m','305deg 65deg 70m'],envelope:['36m 16.5m 0m','315deg 62deg 48m'],canopy:['18m 3.0m -6.2m','175deg 72deg 22m']};
+let cur='west',tok=0,tm=[];
+function apply(name){const [t,o]=views[name]||views.west;const oo=(name==='canopy'&&innerWidth<700)?'175deg 72deg 30m':o;const my=++tok;const go=()=>{if(my!==tok)return;v.cameraTarget=t;v.cameraOrbit=oo;try{v.jumpCameraToGoal&&v.jumpCameraToGoal()}catch(e){}};go();tm.forEach(clearTimeout);tm=[350,1100,2500].map(ms=>setTimeout(go,ms));const c=()=>{tm.forEach(clearTimeout);tm=[]};v.addEventListener('pointerdown',c,{once:true});v.addEventListener('wheel',c,{once:true});v.addEventListener('touchstart',c,{once:true});}
+function set(s){v.src=models[s]||models.stairs;bs.classList.toggle('active',s==='stairs');bt.classList.toggle('active',s==='structure');const on=()=>{v.removeEventListener('load',on);apply(cur)};v.addEventListener('load',on);}
+bs.onclick=()=>{set('stairs');cur='west';document.querySelectorAll('.presets button').forEach(b=>b.classList.toggle('active',b.dataset.v==='west'));apply('west')};
+bt.onclick=()=>{set('structure');cur='envelope';document.querySelectorAll('.presets button').forEach(b=>b.classList.toggle('active',b.dataset.v==='envelope'));apply('envelope')};
+document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>{cur=b.dataset.v;document.querySelectorAll('.presets button').forEach(x=>x.classList.toggle('active',x===b));apply(cur);v.scrollIntoView({block:'nearest',behavior:'smooth'})});
+setTimeout(()=>apply('west'),900);setTimeout(()=>apply('west'),2200);
+const lb=document.getElementById('lb'),li=document.getElementById('li');document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{li.src=c.dataset.i;lb.classList.add('open');document.body.style.overflow='hidden'});function close(){lb.classList.remove('open');document.body.style.overflow=''}document.getElementById('x').onclick=close;lb.onclick=e=>{if(e.target===lb)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script></body></html>
