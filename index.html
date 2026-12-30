@@ -16,7 +16,6 @@ model-viewer{width:100%;height:min(80vh,900px);min-height:480px;display:block;--
 .fs:hover{background:rgba(20,34,48,.96)}
 .toggle{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:5px;padding:5px;border-radius:999px;background:rgba(14,23,32,.9);border:1px solid #2c3d4e;backdrop-filter:blur(8px);z-index:3}
 .toggle button{border:0;background:transparent;color:#9fb0c0;padding:9px 16px;border-radius:999px;font-size:13px;cursor:pointer;white-space:nowrap}.toggle button.active{background:#f0ac37;color:#1a1203;font-weight:700}
-.presets{display:flex;flex-wrap:wrap;gap:7px;padding:10px 2px 0}.presets button{border:1px solid #2c3d4e;background:#131f2b;color:#e7eef5;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer}.presets button.active{border-color:#f0ac37;color:#f0ac37}
 @media(max-width:900px){.layout{padding:10px 12px}model-viewer{height:64vh;min-height:360px}header{padding:12px 13px}h1{font-size:16px}.badge{margin-left:0}}
 </style><script type="module" src="vendor/model-viewer.min.js"></script></head>
 <body>
@@ -25,18 +24,17 @@ model-viewer{width:100%;height:min(80vh,900px);min-height:480px;display:block;--
  <section><div class="panel"><model-viewer id="v" src="models/GIS_nodes_stairs.glb" alt="钢梯节点" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1" environment-image="neutral" camera-orbit="285deg 66deg 27m" camera-target="11.0m 7.3m -3.4m" min-camera-orbit="auto 0deg 0.5m" max-camera-orbit="auto 180deg 400m" field-of-view="28deg" interaction-prompt="none" ar-modes="webxr scene-viewer quick-look"></model-viewer>
  <button id="fs" class="fs" type="button" aria-label="全屏查看模型" aria-pressed="false">全屏查看</button>
  <div class="toggle"><button id="bs" class="active" data-s="stairs">钢梯节点</button><button id="bt" data-s="structure">围护结构</button></div></div>
- <div class="presets"><button data-v="west" class="active">西梯</button><button data-v="t34">4–5轴</button><button data-v="overall">整体</button><button data-v="envelope">加建围护</button><button data-v="canopy">二层飘台</button></div></section>
+</section>
 </div>
 <script>
 const v=document.getElementById('v'),bs=document.getElementById('bs'),bt=document.getElementById('bt');
 const models={stairs:'models/GIS_nodes_stairs.glb',structure:'models/GIS_nodes_structure.glb'};
-const views={west:['11.0m 7.3m -3.4m','285deg 66deg 27m'],t34:['49.3m 11.0m 3.2m','115deg 63deg 17m'],overall:['29.8m 11.0m 0m','305deg 65deg 70m'],envelope:['36m 16.5m 0m','315deg 62deg 48m'],canopy:['18m 3.0m -6.2m','175deg 72deg 22m']};
+const views={west:['11.0m 7.3m -3.4m','285deg 66deg 27m'],envelope:['36m 16.5m 0m','315deg 62deg 48m']};
 let cur='west',tok=0,tm=[];
-function apply(name){const [t,o]=views[name]||views.west;const oo=(name==='canopy'&&innerWidth<700)?'175deg 72deg 30m':o;const my=++tok;const go=()=>{if(my!==tok)return;v.cameraTarget=t;v.cameraOrbit=oo;try{v.jumpCameraToGoal&&v.jumpCameraToGoal()}catch(e){}};go();tm.forEach(clearTimeout);tm=[350,1100,2500].map(ms=>setTimeout(go,ms));const c=()=>{tm.forEach(clearTimeout);tm=[]};v.addEventListener('pointerdown',c,{once:true});v.addEventListener('wheel',c,{once:true});v.addEventListener('touchstart',c,{once:true});}
+function apply(name){const [t,o]=views[name]||views.west;const my=++tok;const go=()=>{if(my!==tok)return;v.cameraTarget=t;v.cameraOrbit=o;try{v.jumpCameraToGoal&&v.jumpCameraToGoal()}catch(e){}};go();tm.forEach(clearTimeout);tm=[350,1100,2500].map(ms=>setTimeout(go,ms));const c=()=>{tm.forEach(clearTimeout);tm=[]};v.addEventListener('pointerdown',c,{once:true});v.addEventListener('wheel',c,{once:true});v.addEventListener('touchstart',c,{once:true});}
 function set(s){v.src=models[s]||models.stairs;bs.classList.toggle('active',s==='stairs');bt.classList.toggle('active',s==='structure');const on=()=>{v.removeEventListener('load',on);apply(cur)};v.addEventListener('load',on);}
-bs.onclick=()=>{set('stairs');cur='west';document.querySelectorAll('.presets button').forEach(b=>b.classList.toggle('active',b.dataset.v==='west'));apply('west')};
-bt.onclick=()=>{set('structure');cur='envelope';document.querySelectorAll('.presets button').forEach(b=>b.classList.toggle('active',b.dataset.v==='envelope'));apply('envelope')};
-document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>{cur=b.dataset.v;document.querySelectorAll('.presets button').forEach(x=>x.classList.toggle('active',x===b));apply(cur)});
+bs.onclick=()=>{set('stairs');cur='west';apply('west')};
+bt.onclick=()=>{set('structure');cur='envelope';apply('envelope')};
 setTimeout(()=>apply('west'),900);setTimeout(()=>apply('west'),2200);
 const panel=v.parentElement,fsBtn=document.getElementById('fs');let cssFs=false;
 const isFs=()=>document.fullscreenElement===panel||cssFs;
